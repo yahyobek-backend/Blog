@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Maqola O'chirish</title>
+</head>
+<body>
+    <div class="delete-container">
+        <h2>"{{ article.title }}" maqolangizni o'chirmoqchimisiz?</h2>
+
+        <div class="button-group">
+            <a href="{% url 'home' %}" class="btn btn-cancel">
+                Bekor qilish
+            </a>
+
+            <form action="{% url 'article-delete' article.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-delete">Ha, o'chirilsin</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

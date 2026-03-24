@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maqolani tahrirlash</title>
+</head>
+<body>
+    <h1>Maqolani tahrirlash</h1>
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div>
+            <label for="id_title">Sarlavha:</label><br>
+            <input type="text" name="title" id="id_title" value="{{ article.title }}" required>
+            {% if form.title.errors %}
+                <p style="color: red;">{{ form.title.errors }}</p>
+            {% endif %}
+        </div>
+        <br>
+
+        <div>
+            <label for="id_slug">Slug:</label><br>
+            <input type="text" name="slug" id="id_slug" value="{{ article.slug }}" required>
+            {% if form.slug.errors %}
+                <p style="color: red;">{{ form.slug.errors }}</p>
+            {% endif %}
+        </div>
+        <br>
+
+        <div>
+            <label for="id_context">Maqola matni:</label><br>
+            <textarea name="context" id="id_context" rows="10" cols="50" required>{{ article.context }}</textarea>
+            {% if form.context.errors %}
+                <p style="color: red;">{{ form.context.errors }}</p>
+            {% endif %}
+        </div>
+        <br>
+
+        <div>
+            <label for="id_tags_str">Teglar (vergul bilan ajrating):</label><br>
+            <textarea name="tags_str" id="id_tags_str" rows="3" cols="50">{{ tags_str }}</textarea>
+            <small>Masalan: Python, Django, Web</small>
+            {% if form.tags_str.errors %}
+                <p style="color: red;">{{ form.tags_str.errors }}</p>
+            {% endif %}
+        </div>
+        <br>
+
+        <button type="submit">Saqlash</button>
+        <a href="{% url 'article-details' article.slug %}">Bekor qilish</a>
+    </form>
+
+    <hr>
+    <a href="{% url 'articles' %}">← Barcha maqolalarga qaytish</a>
+</body>
+</html>

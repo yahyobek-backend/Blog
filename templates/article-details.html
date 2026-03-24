@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article.title }}</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-info">
+                <h1>{{ article.title }}</h1>
+                <div class="meta">
+                    <p><strong>Muallif:</strong> {{ article.author.first_name }} {{ article.author.last_name }}</p>
+                    <p><strong>Yaratilgan:</strong> {{ article.created_at|date:"d.m.Y H:i" }}</p>
+                </div>
+            </div>
+
+            <!-- Edit/Delete tugmalari (faqat muallif uchun) -->
+            {% if is_author %}
+            <div class="actions">
+                <a href="{% url 'edit-article' article.slug %}" class="btn btn-edit">Tahrirlash</a>
+                <a href="{% url 'article-delete-confirm' article.slug %}" class="btn btn-delete" onclick="return confirm('Aniqmi?')">O'chirish</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Maqola matni -->
+        <div class="content">
+            {{ article.context|linebreaks }}
+        </div>
+
+        <!-- Teglar -->
+        {% if article.tags.all %}
+        <div class="tags">
+            <h3>Teglar:</h3>
+            {% for tag in article.tags.all %}
+                <span class="tag">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Orqaga qaytish -->
+        <a href="{% url 'articles' %}" class="back-link">← Barcha maqolalarga qaytish</a>
+    </div>
+</body>
+</html>

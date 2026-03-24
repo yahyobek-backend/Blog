@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Sayti - Xush kelibsiz</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Blogimizga xush kelibsiz! ✍️</h1>
+        <p>
+            Bu yerda siz eng so'nggi yangiliklar, qiziqarli maqolalar va
+            shaxsiy tajribalar bilan tanishishingiz mumkin. Fikr almashish uchun
+            bizning hamjamiyatga qo'shiling.
+        </p>
+
+        <div class="nav-links">
+            <p>Davom etish uchun tizimga kiring yoki ro'yxatdan o'ting:</p>
+            <a href="{% url 'login' %}" class="btn btn-login">Kirish</a>
+            <a href="{% url 'register' %}" class="btn btn-register">Ro'yxatdan o'tish</a>
+        </div>
+    </div>
+</body>
+</html>

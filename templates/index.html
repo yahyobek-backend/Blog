@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Maqolalar</title>
+</head>
+<body>
+<!-- 2-qism: Maqolalar Ro'yxati -->
+{% for article in articles %}
+    <div class="article-card">
+        <!-- Qavsni to'g'irladik: % belgisi -->
+        <a href="{% url 'article-details' article.slug %}">{{ article.title }}</a>
+        <p>{{ article.context|truncatewords:30 }}</p>
+        <small>Muallif: {{ article.author.username }} | Teglar: {{ article.tags }}</small>
+    </div>
+{% endfor %}
+</body>
+</html>

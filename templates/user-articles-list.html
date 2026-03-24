@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Maqolalar</title>
+</head>
+<body>
+<h1>Xush kelibsiz - {{ request.user }}</h1>
+{% for article in articles %}
+    <h1>{{ article.title }}</h1>
+    <p>{{ article.context }}</p>
+    <h1>{{ article.created_at }}</h1>
+    <h6>{{ article.tags }}</h6>
+{% endfor %}
+</body>
+</html>
